@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>📱 Lấy Script - Zalo</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #0a0a1a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: linear-gradient(145deg, #12122a, #1a1a3e);
+            border-radius: 28px;
+            padding: 24px 20px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 20%, rgba(0, 150, 255, 0.05), transparent 60%);
+            pointer-events: none;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, #0068ff, #00a3ff);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 20px rgba(0, 104, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        .header-info h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.3px;
+        }
+
+        .header-info p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 2px;
+        }
+
+        /* ===== ZALO CARD ===== */
+        .zalo-card {
+            background: rgba(0, 104, 255, 0.08);
+            border: 1px solid rgba(0, 104, 255, 0.15);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin: 18px 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .zalo-card .left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .zalo-card .icon {
+            font-size: 28px;
+        }
+
+        .zalo-card .info .label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .zalo-card .info .number {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .zalo-card .badge {
+            background: #0068ff;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== STATUS ===== */
+        .status-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .status-item {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 10px 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .status-item .num {
+            font-size: 18px;
+            font-weight: 700;
+            color: #00a3ff;
+            display: block;
+        }
+
+        .status-item .lbl {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-top: 2px;
+        }
+
+        /* ===== MESSAGE ===== */
+        .msg-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .msg-box .title {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 6px;
+        }
+
+        .msg-box .content {
+            font-size: 15px;
+            color: #c8c8ff;
+            line-height: 1.6;
+            word-break: break-all;
+        }
+
+        .msg-box .content .highlight {
+            color: #00a3ff;
+            font-weight: 600;
+        }
+
+        /* ===== COPY BUTTON ===== */
+        .copy-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #0068ff, #00a3ff);
+            border: none;
+            border-radius: 14px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 25px rgba(0, 104, 255, 0.25);
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 35px rgba(0, 104, 255, 0.35);
+        }
+
+        .copy-btn:active {
+            transform: scale(0.97);
+        }
+
+        .copy-btn .icon {
+            font-size: 20px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.15);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer a {
+            color: rgba(0, 163, 255, 0.5);
+            text-decoration: none;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: rgba(20, 20, 50, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 14px 28px;
+            border-radius: 14px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            border: 1px solid rgba(0, 163, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            z-index: 999;
+            max-width: 90%;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 380px) {
+            .container {
+                padding: 16px 14px 20px;
+            }
+            .header-info h1 {
+                font-size: 17px;
+            }
+            .zalo-card .info .number {
+                font-size: 17px;
+            }
+            .msg-box .content {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== CONTAINER ===== -->
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📱</div>
+            <div class="header-info">
+                <h1>Lấy Script</h1>
+                <p>💬 Liên hệ Zalo để nhận script</p>
+            </div>
+        </div>
+
+        <!-- Zalo Card -->
+        <div class="zalo-card">
+            <div class="left">
+                <span class="icon">💬</span>
+                <div class="info">
+                    <div class="label">📞 Zalo</div>
+                    <div class="number" id="zaloNumber">0338976200</div>
+                </div>
+            </div>
+            <span class="badge">✅ Hoạt động</span>
+        </div>
+
+        <!-- Status -->
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="num" id="onlineCount">●</span>
+                <span class="lbl">Trạng thái</span>
+            </div>
+            <div class="status-item">
+                <span class="num" id="scriptCount">📦</span>
+                <span class="lbl">Script có sẵn</span>
+            </div>
+            <div class="status-item">
+                <span class="num" id="timeCount">⏱️</span>
+                <span class="lbl">Phản hồi</span>
+            </div>
+        </div>
+
+        <!-- Message Box -->
+        <div class="msg-box">
+            <div class="title">📝 Nội dung tin nhắn</div>
+            <div class="content" id="messageContent">
+                <span class="highlight">📌</span> Em cần lấy script ạ!<br />
+                <span style="color:rgba(255,255,255,0.3);font-size:13px;">
+                    (Sao chép và gửi qua Zalo)
+                </span>
+            </div>
+        </div>
+
+        <!-- Copy Button -->
+        <button class="copy-btn" id="copyBtn">
+            <span class="icon">📋</span>
+            Sao chép tin nhắn
+        </button>
+
+        <!-- Footer -->
+        <div class="footer">
+            🔐 Bảo mật tuyệt đối | <a href="#" onclick="event.preventDefault()">Liên hệ Zalo</a>
+        </div>
+
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // =============================================
+            // DOM REFS
+            // =============================================
+            const zaloNumber = document.getElementById('zaloNumber').textContent.trim();
+            const messageContent = document.getElementById('messageContent');
+            const copyBtn = document.getElementById('copyBtn');
+            const toast = document.getElementById('toast');
+
+            // =============================================
+            // TOAST
+            // =============================================
+            let toastTimer = null;
+
+            function showToast(text, type) {
+                toast.textContent = text;
+                toast.className = 'toast' + (type ? ' ' + type : '');
+                void toast.offsetWidth;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function() {
+                    toast.classList.remove('show');
+                }, 2500);
+            }
+
+            // =============================================
+            // BUILD MESSAGE
+            // =============================================
+            function buildMessage() {
+                return '📌 Em cần lấy script ạ!\n📞 Zalo: ' + zaloNumber + '\n💬 Cảm ơn anh/chị!';
+            }
+
+            // Update message content
+            messageContent.innerHTML = buildMessage().replace(/\n/g, '<br />');
+
+            // =============================================
+            // COPY
+            // =============================================
+            copyBtn.addEventListener('click', function() {
+                const text = buildMessage();
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(function() {
+                        showToast('✅ Đã sao chép tin nhắn!', 'success');
+                    }).catch(function() {
+                        fallbackCopy(text);
+                    });
+                } else {
+                    fallbackCopy(text);
+                }
+            });
+
+            function fallbackCopy(text) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                textarea.style.left = '-9999px';
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('✅ Đã sao chép tin nhắn!', 'success');
+                } catch (e) {
+                    showToast('❌ Sao chép thất bại!', 'error');
+                }
+                document.body.removeChild(textarea);
+            }
+
+            // =============================================
+            // UPDATE STATUS (ANIMATION)
+            // =============================================
+            const onlineEl = document.getElementById('onlineCount');
+            const scriptEl = document.getElementById('scriptCount');
+            const timeEl = document.getElementById('timeCount');
+
+            let dotState = true;
+            setInterval(function() {
+                dotState = !dotState;
+                onlineEl.textContent = dotState ? '🟢 Online' : '⚪ Online';
+                onlineEl.style.color = dotState ? '#00ff88' : 'rgba(255,255,255,0.2)';
+            }, 2000);
+
+            let scriptCount = 0;
+            setInterval(function() {
+                scriptCount = Math.floor(Math.random() * 5) + 3;
+                scriptEl.textContent = '📦 ' + scriptCount;
+            }, 5000);
+
+            let timeCount = 0;
+            setInterval(function() {
+                timeCount = (timeCount % 60) + 1;
+                timeEl.textContent = '⏱️ ' + timeCount + 's';
+            }, 1000);
+
+            // =============================================
+            // AUTO OPEN ZALO (tùy chọn)
+            // =============================================
+            // Click vào số Zalo sẽ mở Zalo
+            document.querySelector('.zalo-card').addEventListener('click', function() {
+                const url = 'https://zalo.me/' + zaloNumber;
+                window.open(url, '_blank');
+            });
+
+            console.log('📱 Zalo: ' + zaloNumber);
+            console.log('✅ Script loaded!');
+
+        })();
+    </script>
+
+</body>
+  </html>
